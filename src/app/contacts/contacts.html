@@ -1,0 +1,106 @@
+<section class="contact-container">
+  <header class="contact-header">
+    <h1>Надіслати історію до літопису</h1>
+    <p class="subtitle">
+      Поділіться спогадами, реальними історіями, портретами героїв або посиланнями на фото- та відеоматеріали для кампанії «Обличчя Перемоги».
+    </p>
+  </header>
+
+  <form
+    #contactForm="ngForm"
+    (ngSubmit)="onSubmit(contactForm)"
+    (input)="submitted.set(false)"
+    class="contact-form"
+    novalidate
+  >
+    <div class="form-row">
+      <div class="form-group">
+        <label for="name">Ваше ім’я та прізвище *</label>
+        <input
+          id="name"
+          name="name"
+          type="text"
+          [(ngModel)]="name"
+          #nameCtrl="ngModel"
+          required
+          minlength="2"
+          placeholder="Наприклад, Олена Коваленко"
+        />
+        @if (nameCtrl.invalid && (nameCtrl.touched || contactForm.submitted)) {
+          <span class="error-msg">Вкажіть ваше ім’я (щонайменше 2 символи).</span>
+        }
+      </div>
+
+      <div class="form-group">
+        <label for="email">Електронна пошта для зв’язку *</label>
+        <input
+          id="email"
+          name="email"
+          type="email"
+          [(ngModel)]="email"
+          #emailCtrl="ngModel"
+          required
+          email
+          placeholder="name@example.com"
+        />
+        @if (emailCtrl.invalid && (emailCtrl.touched || contactForm.submitted)) {
+          <span class="error-msg">Введіть коректну адресу електронної пошти.</span>
+        }
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label for="subject">Тип матеріалу або тема історії *</label>
+      <input
+        id="subject"
+        name="subject"
+        type="text"
+        [(ngModel)]="subject"
+        #subjectCtrl="ngModel"
+        required
+        minlength="3"
+        placeholder="Наприклад: Портрет героя, спогади очевидця, фото- чи відеоархів"
+      />
+      @if (subjectCtrl.invalid && (subjectCtrl.touched || contactForm.submitted)) {
+        <span class="error-msg">Вкажіть тему або формат матеріалів (мінімум 3 символи).</span>
+      }
+    </div>
+
+    <div class="form-group">
+      <label for="message">Історія, опис подій або посилання на файли *</label>
+      <textarea
+        id="message"
+        name="message"
+        rows="6"
+        [(ngModel)]="message"
+        #messageCtrl="ngModel"
+        required
+        minlength="10"
+        placeholder="Напишіть реальну історію, спогади про героя або додайте посилання на Google Drive / хмарне сховище з фото та відеоматеріалами..."
+      ></textarea>
+      @if (messageCtrl.invalid && (messageCtrl.touched || contactForm.submitted)) {
+        <span class="error-msg">Додайте опис історії або посилання на матеріали (мінімум 10 символів).</span>
+      }
+    </div>
+
+    <div class="form-actions">
+      <button type="submit" class="submit-btn" [disabled]="contactForm.invalid">
+        Надіслати до літопису
+      </button>
+    </div>
+
+    @if (submitted()) {
+      <div class="success-banner" role="status">
+        Дякуємо за співпрацю! Ваші матеріали успішно передано координаторам проєкту «Обличчя Перемоги».
+      </div>
+    }
+  </form>
+
+  <div class="location-section">
+    <h2>Координаційний центр проєкту</h2>
+    <p class="location-hint">
+      Якщо ви бажаєте передати фізичні фотографії, листи чи архівні матеріали особисто, перегляньте адресу нашого штабу на мапі:
+    </p>
+    <app-map-location-btn [query]="contactAddress()" />
+  </div>
+</section>

@@ -1,0 +1,107 @@
+.archive-stub {
+      display: flex;
+      flex-direction: column;
+      gap: 1.75rem;
+      color: var(--gray-900);
+    }
+
+    .archive-stub__header {
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+      padding-bottom: 1.25rem;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .archive-stub__header h1 {
+      margin: 0;
+      font-size: clamp(1.6rem, 2.8vw, 2.25rem);
+      font-weight: 600;
+      line-height: 1.2;
+      letter-spacing: -0.03em;
+      color: var(--ua-blue-dark);
+    }
+
+    .archive-stub__subtitle {
+      margin: 0;
+      font-size: 1rem;
+      line-height: 1.55;
+      color: var(--gray-700);
+    }
+
+    .archive-stub__card {
+      display: flex;
+      flex-direction: column;
+      gap: 0.85rem;
+      padding: 1.5rem;
+      border-radius: 14px;
+      border: 1px solid color-mix(in srgb, var(--ua-blue) 20%, transparent);
+      background: linear-gradient(
+        135deg,
+        color-mix(in srgb, var(--ua-blue) 5%, #ffffff) 0%,
+        color-mix(in srgb, var(--ua-gold) 10%, #ffffff) 100%
+      );
+    }
+
+    .archive-stub__badge {
+      align-self: flex-start;
+      padding: 0.25rem 0.7rem;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      background: color-mix(in srgb, var(--ua-gold) 35%, #ffffff);
+      color: var(--ua-blue-dark);
+      border: 1px solid var(--ua-gold-deep);
+    }
+
+    .archive-stub__card h2 {
+      margin: 0;
+      font-size: 1.2rem;
+      font-weight: 600;
+      color: var(--ua-blue-dark);
+    }
+
+    .archive-stub__card p {
+      margin: 0;
+      font-size: 0.95rem;
+      line-height: 1.6;
+      color: var(--gray-700);
+    }
+
+    .archive-stub__actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      margin-top: 0.35rem;
+    }
+
+    .stub-link {
+      display: inline-flex;
+      align-items: center;
+      padding: 0.55rem 1.05rem;
+      border-radius: 999px;
+      font-size: 0.9rem;
+      font-weight: 500;
+      text-decoration: none;
+      color: var(--ua-blue-dark);
+      background: #ffffff;
+      border: 1px solid var(--border-subtle);
+      transition: transform 0.2s ease, background-color 0.2s ease, border-color 0.2s ease;
+    }
+
+    .stub-link:hover {
+      transform: translateY(-1px);
+      border-color: var(--ua-blue);
+    }
+
+    .stub-link--primary {
+      background: var(--ua-blue);
+      color: #ffffff;
+      border-color: var(--ua-blue);
+    }
+
+    .stub-link--primary:hover {
+      background: var(--ua-gold);
+      color: var(--ua-blue-dark);
+      border-color: var(--ua-gold-deep);
+    }

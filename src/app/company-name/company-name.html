@@ -1,0 +1,30 @@
+<section class="about-container">
+  <header class="about-header">
+    <h1>Благодійна кампанія {{ companyName() }}</h1>
+    <p class="subtitle">
+      Створюємо народний літопис шляху України до Перемоги з {{ foundedYear() }} року
+      ({{ yearsOnMarket() }} роки разом).
+    </p>
+  </header>
+
+  <section>
+    <div class="mission-block">
+      <h2>Наша місія</h2>
+      <p>{{ mission() }}</p>
+    </div>
+
+    <div class="values-section">
+      <h2>Напрями та цінності</h2>
+      <div class="values-grid">
+        @for (item of values(); track item.title) {
+          <div class="value-card">
+            <h3>{{ item.title }}</h3>
+            <p>{{ item.description }}</p>
+          </div>
+        }
+      </div>
+    </div>
+
+   <app-map-location-btn [query]="officeAddress()" />
+  </section>
+</section>

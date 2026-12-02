@@ -1,0 +1,35 @@
+<div class="map-widget">
+      <button
+        type="button"
+        class="map-toggle-btn"
+        [attr.aria-expanded]="isOpen()"
+        (click)="toggleMap()"
+      >
+        <span aria-hidden="true">📍</span>
+        <span>{{ isOpen() ? 'Сховати мапу' : 'Показати місцезнаходження на мапі' }}</span>
+      </button>
+
+      @if (isOpen()) {
+        <div class="map-panel">
+          <div class="map-panel__header">
+            <span class="map-panel__address">{{ locationLabel() }}</span>
+            <a
+              class="map-panel__external"
+              [href]="googleMapsUrl()"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Відкрити у Google Maps ↗
+            </a>
+          </div>
+
+          <iframe
+            class="map-frame"
+            title="Мапа місцезнаходження"
+            [src]="embedUrl()"
+            loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade"
+          ></iframe>
+        </div>
+      }
+    </div>

@@ -1,0 +1,133 @@
+.about-container {
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+  max-width: 100%;
+  color: var(--gray-900);
+}
+
+.about-header {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  padding-bottom: 1.25rem;
+  border-bottom: 1px solid var(--border-subtle);
+  
+}
+
+.about-header h1 {
+  margin: 0;
+  font-size: clamp(1.6rem, 2.8vw, 2.25rem);
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: -0.03em;
+  color: var(--ua-gold-deep);
+}
+
+.subtitle {
+  margin: 0;
+  font-size: 1rem;
+  line-height: 1.55;
+  color: var(--ua-blue);
+}
+
+.about-container > section {
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+}
+
+.mission-block {
+  background: linear-gradient(
+    135deg,
+    color-mix(in srgb, var(--ua-blue) 7%, #ffffff) 0%,
+    color-mix(in srgb, var(--ua-gold) 12%, #ffffff) 100%
+  );
+  border: 1px solid color-mix(in srgb, var(--ua-blue) 22%, transparent);
+  border-left: 4px solid var(--ua-blue);
+  border-radius: 12px;
+  padding: 1.25rem 1.5rem;
+}
+
+.mission-block h2 {
+  margin: 0 0 0.5rem;
+  font-size: 1.2rem;
+  font-weight: 600;
+  color: var(--ua-blue-dark);
+}
+
+.mission-block p {
+  margin: 0;
+  font-size: 0.975rem;
+  line-height: 1.6;
+  color: var(--gray-700);
+}
+
+.values-section {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.values-section h2 {
+  margin: 0;
+  font-size: 1.35rem;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  color: var(--gray-900);
+}
+
+.values-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 1rem;
+}
+
+.value-card {
+  background: #ffffff;
+  border: 1px solid var(--border-subtle);
+  border-top: 3px solid var(--ua-gold-deep);
+  border-radius: 12px;
+  padding: 1.25rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04);
+  transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.value-card:hover {
+  transform: translateY(-2px);
+  border-color: color-mix(in srgb, var(--ua-blue) 45%, transparent);
+  border-top-color: var(--ua-blue);
+  box-shadow: 0 6px 16px color-mix(in srgb, var(--ua-blue) 10%, transparent);
+}
+
+.value-card h3 {
+  margin: 0;
+  font-size: 1.05rem;
+  font-weight: 600;
+  color: var(--ua-blue-dark);
+}
+
+.value-card p {
+  margin: 0;
+  font-size: 0.925rem;
+  line-height: 1.5;
+  color: var(--gray-700);
+}
+
+@media screen and (max-width: 600px) {
+  .about-container {
+    gap: 1.5rem;
+  }
+
+  .mission-block,
+  .value-card {
+    padding: 1rem;
+  }
+
+  .values-grid {
+    grid-template-columns: 1fr;
+  }
+}

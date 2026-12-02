@@ -1,0 +1,220 @@
+:host {
+  --ua-blue: oklch(52% 0.19 255);
+  --ua-blue-dark: oklch(38% 0.15 256);
+  --ua-blue-soft: oklch(95% 0.025 252);
+
+  --ua-gold: oklch(82% 0.165 88);
+  --ua-gold-deep: oklch(64% 0.155 78);
+  --ua-gold-soft: oklch(97% 0.035 90);
+
+  --gray-900: oklch(20% 0.015 255);
+  --gray-700: oklch(38% 0.02 255);
+  --gray-400: oklch(62% 0.02 255);
+  --surface: oklch(99% 0.008 250);
+  --border-subtle: oklch(90% 0.018 252);
+
+  --ua-vertical-gradient: linear-gradient(
+    180deg,
+    var(--ua-blue) 0%,
+    var(--ua-blue) 48%,
+    var(--ua-gold) 52%,
+    var(--ua-gold-deep) 100%
+  );
+
+  --ua-horizontal-gradient: linear-gradient(
+    90deg,
+    var(--ua-blue) 0%,
+    var(--ua-blue) 48%,
+    var(--ua-gold) 52%,
+    var(--ua-gold-deep) 100%
+  );
+
+  font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
+    Helvetica, Arial, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  display: flex;
+  flex-direction: column;
+  min-height: 100dvh;
+  background: var(--surface);
+  color: var(--gray-900);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+.site-header {
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 1.5rem 2rem 0.75rem;
+  border-bottom: 2px solid color-mix(in srgb, var(--ua-blue) 18%, var(--ua-gold) 35%);
+}
+
+.site-title {
+  font-size: clamp(1.75rem, 3vw, 2.75rem);
+  color: var(--ua-blue-dark);
+  font-weight: 600;
+  line-height: 1.15;
+  letter-spacing: -0.035em;
+  margin: 0 0 0.75rem;
+  font-family: "Inter Tight", "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+.main {
+  flex: 1;
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 2rem;
+  display: flex;
+  align-items: flex-start;
+}
+
+.content {
+  display: flex;
+  align-items: stretch;
+  justify-content: space-between;
+  gap: 2rem;
+  width: 100%;
+}
+
+.left-side {
+  flex: 1 1 70%;
+  min-width: 0;
+}
+
+.right-side {
+  flex: 0 0 260px;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+}
+
+.divider {
+  width: 2px;
+  border-radius: 999px;
+  align-self: stretch;
+  background: var(--ua-vertical-gradient);
+  opacity: 0.85;
+}
+
+.pill-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.85rem;
+}
+
+/* Чітке чергування синього та золотого акцентів */
+.pill-list li:nth-child(odd) {
+  --pill-accent: var(--ua-blue);
+  --pill-text: var(--ua-blue-dark);
+}
+
+.pill-list li:nth-child(even) {
+  --pill-accent: var(--ua-gold-deep);
+  --pill-text: var(--gray-900);
+}
+
+.pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  background: color-mix(in srgb, var(--pill-accent) 11%, transparent);
+  color: var(--pill-text);
+  border: 1px solid color-mix(in srgb, var(--pill-accent) 28%, transparent);
+  padding: 0.45rem 0.9rem;
+  border-radius: 999px;
+  font-size: 0.9rem;
+  font-weight: 500;
+  line-height: 1.35;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: background-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+}
+
+.pill--active {
+  background: color-mix(in srgb, var(--pill-accent) 22%, transparent);
+  border-color: var(--pill-accent);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--pill-accent) 45%, transparent);
+  font-weight: 600;
+}
+
+.pill:hover {
+  background: color-mix(in srgb, var(--pill-accent) 20%, transparent);
+  transform: translateX(2px);
+}
+
+.pill:focus-visible,
+.social-links a:focus-visible {
+  outline: 2px solid var(--ua-blue);
+  outline-offset: 2px;
+}
+
+.social-links {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+  margin-top: 1.75rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--border-subtle);
+}
+
+.social-links a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.25rem;
+  border-radius: 6px;
+}
+
+.social-links path {
+  transition: fill 0.25s ease;
+  fill: var(--gray-400);
+}
+
+.social-links a:hover path,
+.social-links a:focus-visible path {
+  fill: var(--ua-blue);
+}
+
+@media screen and (max-width: 768px) {
+  .site-header {
+    padding: 1.25rem 1rem 0.5rem;
+  }
+
+  .main {
+    padding: 1.25rem 1rem 2rem;
+  }
+
+  .content {
+    flex-direction: column;
+    gap: 1.5rem;
+  }
+
+  .left-side,
+  .right-side {
+    flex: none;
+    width: 100%;
+  }
+
+  .divider {
+    width: 100%;
+    height: 2px;
+    align-self: auto;
+    background: var(--ua-horizontal-gradient);
+  }
+
+  .pill-list {
+    flex-direction: row;
+    flex-wrap: wrap;
+    gap: 0.65rem;
+  }
+}
