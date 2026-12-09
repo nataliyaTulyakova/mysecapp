@@ -1,4 +1,5 @@
-import { Component, computed, input, signal } from '@angular/core';
+import { Component, computed, input, signal, inject} from '@angular/core';
+import {DomSanitizer, SafeResourceUrl} from '@angular/platform-browser';
 
 @Component({
   selector: 'app-map-location-btn',
@@ -8,20 +9,25 @@ import { Component, computed, input, signal } from '@angular/core';
 })
 export class MapLocationBtn {
 
+  private readonly sanitizer=inject(DomSanitizer);
   readonly query = input<string>('');
 
   readonly isOpen = signal(false);
 
-  readonly locationLabel = computed(() => this.query().trim() || 'Офіс компанії');
+  readonly locationLabel = computed(() =>{ 
+    const trimmedquery = this.query().trim();
+    return trimmedquery || 'м. Київ, Хрещатик, 22';
+    });
 
   readonly googleMapsUrl = computed(() => {
     const encoded = encodeURIComponent(this.locationLabel());
     return `https://www.google.com/maps/search/?api=1&query=${encoded}`;
   });
 
-  readonly embedUrl = computed(() => {
+  readonly embedUrl = computed<SafeResourceUrl>(() => {
     const encoded = encodeURIComponent(this.locationLabel());
-    return `https://maps.google.com/maps?q=${encoded}&t=&z=15&ie=UTF8&iwloc=&output=embed`;
+    const url=`https://maps.google.com/maps?q=${encoded}&t=&z=15&ie=UTF8&iwloc=&output=embed`;
+    return this.sanitizer.bypassSecurityTrustResourceUrl(url);
   });
 
   toggleMap(): void {

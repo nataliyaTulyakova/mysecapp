@@ -25,10 +25,11 @@
 
           <iframe
             class="map-frame"
-            title="Мапа місцезнаходження"
+            [title]="'Мапа місцезнаходження:'+locationLabel()"
             [src]="embedUrl()"
             loading="lazy"
             referrerpolicy="no-referrer-when-downgrade"
+            allowfullscreen
           ></iframe>
         </div>
       }
